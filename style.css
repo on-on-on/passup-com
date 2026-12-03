@@ -357,3 +357,15 @@ h2{font-size:1.1em;margin:20px 0 8px}
 .theory .tip .tl{position:relative;padding-left:1em}
 .theory .tip .tl::before{content:"•";position:absolute;left:0;opacity:.7}
 .theory .tip .tl+.tl{margin-top:4px}
+
+/* 워크시트 격자(열 머리글 A·B·C, 행 번호 1·2·3) */
+.tablewrap.xl table{min-width:0;width:100%;table-layout:auto}
+.tablewrap.xl th,.tablewrap.xl td{border:1px solid var(--line);padding:7px 9px}
+.tablewrap.xl tr:first-child th{border-top:0}
+.tablewrap.xl tr:last-child th,.tablewrap.xl tr:last-child td{border-bottom:0}
+.tablewrap.xl th:first-child,.tablewrap.xl td:first-child{border-left:0}
+.tablewrap.xl tr>*:last-child{border-right:0}
+.tablewrap.xl th{background:var(--card);color:var(--sub);font-weight:500;font-size:.86em;text-align:center}
+.tablewrap.xl th.rn,.tablewrap.xl th.cr{width:2.4em;min-width:2.4em;padding-left:4px;padding-right:4px}
+.tablewrap.xl th.rn{position:sticky;left:0;z-index:1}
+.tablewrap.xl td{background:var(--bg)}

@@ -148,7 +148,18 @@
   function tableHtml(tbl, card) {
     tbl = tbl.filter(function (l) { return !/^[\s|:\-]+$/.test(l); }); // 마크다운 구분선(|---|) 줄은 건너뜀
     var rows = tbl.map(function (l) { return l.replace(/^\s*\||\|\s*$/g, "").split("|").map(function (c) { return c.trim(); }); });
-    var hd = rows[0], cc = card && hd.length >= 2, two = cc && hd.length === 2;
+    var hd = rows[0];
+    // 워크시트 격자: 첫 줄이 "행 | A | B …"이면 엑셀처럼 열 머리글(A·B·C)과 행 번호(1·2·3)를 회색 머리글로 표시
+    if (hd.length > 1 && (hd[0] === "행" || hd[0] === "") && hd.slice(1).every(function (c) { return /^[A-Z]{1,2}$/.test(c); })) {
+      var sh = "<tr><th class=\"cr\"></th>" + hd.slice(1).map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>";
+      var sb = rows.slice(1).map(function (r) {
+        var cells = [];
+        for (var i = 1; i < hd.length; i++) { var v = r[i] == null ? "" : r[i]; cells.push("<td" + (/^-?[\d,]+(\.\d+)?%?$/.test(v) ? ' class="num"' : "") + ">" + inl(v) + "</td>"); }
+        return "<tr><th class=\"rn\">" + esc(r[0]) + "</th>" + cells.join("") + "</tr>";
+      }).join("");
+      return '<div class="tablewrap xl"><table>' + sh + sb + "</table></div>";
+    }
+    var cc = card && hd.length >= 2, two = cc && hd.length === 2;
     var h = "<tr>" + hd.map(function (c) { return "<th>" + inl(c) + "</th>"; }).join("") + "</tr>";
     var b = rows.slice(1).map(function (r) { return "<tr>" + r.map(function (c, i) { return "<td" + (cc ? ' data-h="' + esc(hd[i] || "") + '"' : "") + ">" + inl(c) + "</td>"; }).join("") + "</tr>"; }).join("");
     return '<div class="tablewrap' + (cc ? " tt" : "") + (two ? " two" : "") + '"><table>' + h + b + "</table></div>";
