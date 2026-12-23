@@ -333,7 +333,7 @@
       Object.keys(SUBJ).map(function (k) { return '<button data-subj="' + k + '" class="' + (k === S.subj ? "on" : "") + '" aria-pressed="' + (k === S.subj) + '">' + esc(SUBJ[k].name.replace(/^컴활\s*/, "")) + "</button>"; }).join("") + "</div>";
     if (oldOpen()) h += '<div class="label">출제기준</div><div class="seg">' +
       Object.keys(STD).map(function (k) { return '<button data-std="' + k + '" class="' + (k === S.std ? "on" : "") + '" aria-pressed="' + (k === S.std) + '">' + esc(STD[k].name) + "<br><small>" + esc(STD[k].sub) + "</small></button>"; }).join("") + "</div>";
-    if (done) h += '<div class="card" style="margin-top:12px"><div class="sub">' + esc(STD[S.std].name) + " · 학습한 단원</div>" +
+    if (done) h += '<div class="card" style="margin-top:12px"><div class="sub">' + (oldOpen() ? esc(STD[S.std].name) + " · " : "") + "학습한 단원</div>" +
       '<div class="big-num">' + done + '<span class="sub" style="font-size:.5em"> / ' + tp.length + " 단원</span></div>" +
       '<div class="prog" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div></div>';
     var lt = lastTheory();
